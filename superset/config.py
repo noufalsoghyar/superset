@@ -160,7 +160,7 @@ BUILD_NUMBER = None
 DEFAULT_VIZ_TYPE = "table"
 
 # default row limit when requesting chart data
-ROW_LIMIT = 50000
+ROW_LIMIT = 5000
 # default row limit when requesting samples from datasource in explore view
 SAMPLES_ROW_LIMIT = 1000
 # default row limit for native filters
@@ -1315,7 +1315,7 @@ QUERY_LOGGER = None
 MAPBOX_API_KEY = os.environ.get("MAPBOX_API_KEY", "")
 
 # Maximum number of rows returned for any analytical database query
-SQL_MAX_ROW = 100000
+SQL_MAX_ROW = 10000
 
 # Maximum number of rows for any query with Server Pagination in Table Viz type
 TABLE_VIZ_MAX_ROW_SERVER = 500000
@@ -2636,3 +2636,10 @@ for env_var in ENV_VAR_KEYS:
     if env_var in os.environ:
         config_var = env_var.replace("SUPERSET__", "")
         globals()[config_var] = os.environ[env_var]
+
+# Validate that ROW_LIMIT does not exceed SQL_MAX_ROW
+if ROW_LIMIT > SQL_MAX_ROW:
+    raise ValueError(
+        f"ROW_LIMIT ({ROW_LIMIT}) must not exceed SQL_MAX_ROW ({SQL_MAX_ROW}). "
+        "Please adjust your configuration."
+    )
