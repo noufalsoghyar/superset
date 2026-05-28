@@ -233,6 +233,14 @@ HASH_ALGORITHM_FALLBACKS: list[Literal["md5", "sha256"]] = ["md5"]
 # a sufficiently random sequence, ex: openssl rand -base64 42"
 SECRET_KEY = os.environ.get("SUPERSET_SECRET_KEY") or CHANGE_ME_SECRET_KEY
 
+if SECRET_KEY == CHANGE_ME_SECRET_KEY:
+    raise RuntimeError(
+        "The default SECRET_KEY was detected. Superset refuses to start with an "
+        "insecure SECRET_KEY. Please set the SUPERSET_SECRET_KEY environment variable "
+        "or override SECRET_KEY in your superset_config.py. You can generate a strong "
+        "key with: openssl rand -base64 42"
+    )
+
 # The SQLAlchemy connection string.
 SQLALCHEMY_DATABASE_URI = (
     f"""sqlite:///{os.path.join(DATA_DIR, "superset.db")}?check_same_thread=false"""
