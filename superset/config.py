@@ -1650,6 +1650,11 @@ FAB_ADD_SECURITY_PERMISSION_VIEW = False
 FAB_ADD_SECURITY_VIEW_MENU_VIEW = False
 FAB_ADD_SECURITY_PERMISSION_VIEWS_VIEW = False
 
+# Password hashing configuration (used by werkzeug.security.generate_password_hash).
+# scrypt format: "scrypt:n:r:p" — OWASP recommends n >= 2^17, r=8, p=1.
+FAB_PASSWORD_HASH_METHOD = "scrypt:131072:8:1"  # noqa: S105
+FAB_PASSWORD_HASH_SALT_LENGTH = 16
+
 # API Key Authentication via FAB SecurityManager
 # FAB reads this config directly to register the ApiKeyApi blueprint.
 # The FAB_API_KEY_ENABLED feature flag (in DEFAULT_FEATURE_FLAGS) controls
