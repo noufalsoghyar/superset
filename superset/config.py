@@ -339,10 +339,10 @@ SCHEDULED_QUERIES: dict[str, Any] = {}
 # feature is on by default to make Superset secure by default, but you should
 # fine tune the limits to your needs. You can read more about the different
 # parameters here: https://flask-limiter.readthedocs.io/en/stable/configuration.html
-RATELIMIT_ENABLED = os.environ.get("SUPERSET_ENV") == "production"
+RATELIMIT_ENABLED = True
 RATELIMIT_APPLICATION = "50 per second"
 AUTH_RATE_LIMITED = True
-AUTH_RATE_LIMIT = "5 per second"
+AUTH_RATE_LIMIT = "10 per minute"
 # A storage location conforming to the scheme in storage-scheme. See the limits
 # library for allowed values: https://limits.readthedocs.io/en/stable/storage.html
 # RATELIMIT_STORAGE_URI = "redis://host:port"
